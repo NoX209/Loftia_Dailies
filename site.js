@@ -51,18 +51,25 @@ function setUpTicks(day) {
   }
 }
 
-// Delivered implies made; taking back made also takes back delivered.
-function linkMadeAndDelivered() {
+// Ticks of a row (items: made, chests: found; then delivered): delivered implies
+// the first tick, taking back the first tick also takes back delivered.
+// Chests also have "checked, not there", which rules out found and delivered.
+function linkTicks() {
   const tick = (box, checked) => {
     if (box.checked === checked) return;
     box.checked = checked;
     box.dispatchEvent(new Event("change"));
   };
-  for (const item of document.querySelectorAll("li.item")) {
-    const made = item.querySelector(".made");
-    const delivered = item.querySelector(".delivered");
-    delivered.addEventListener("change", () => { if (delivered.checked) tick(made, true); });
-    made.addEventListener("change", () => { if (!made.checked) tick(delivered, false); });
+  for (const row of document.querySelectorAll("li.ticks")) {
+    const first = row.querySelector(".first");
+    const delivered = row.querySelector(".delivered");
+    const absent = row.querySelector(".absent");
+    delivered.addEventListener("change", () => { if (delivered.checked) tick(first, true); });
+    first.addEventListener("change", () => {
+      if (!first.checked) tick(delivered, false);
+      else if (absent) tick(absent, false);
+    });
+    if (absent) absent.addEventListener("change", () => { if (absent.checked) tick(first, false); });
   }
 }
 
@@ -214,7 +221,7 @@ function setUpPage() {
   const day = document.documentElement.dataset.day;
   if (day) {
     setUpTicks(day);
-    linkMadeAndDelivered();
+    linkTicks();
   }
 }
 

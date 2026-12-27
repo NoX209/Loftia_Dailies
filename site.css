@@ -33,9 +33,10 @@ section.area, section.note { background: var(--card); border-radius: 10px; paddi
 ul { list-style: none; margin: 0; padding: 0; }
 label { display: flex; gap: .6rem; align-items: baseline; padding: .15rem 0; cursor: pointer; }
 input:checked + span { text-decoration: line-through; color: var(--muted); }
-li.item { display: flex; gap: .6rem; align-items: baseline; padding: .15rem 0; }
-li.item:has(.made:checked) span { color: var(--accent); }
-li.item:has(.delivered:checked) span { text-decoration: line-through; color: var(--muted); }
+li.ticks { display: flex; gap: .6rem; align-items: baseline; padding: .15rem 0; }
+li.ticks:has(.first:checked) span { color: var(--accent); }
+li.ticks:has(.delivered:checked) span { text-decoration: line-through; color: var(--muted); }
+li.ticks:has(.absent:checked) span { text-decoration: line-through; color: var(--muted); font-style: italic; }
 .legend { font-size: .85rem; color: var(--muted); margin: -.5rem 0 1rem; }
 .hint { color: var(--muted); }
 section.area.unseen { outline: 1px dashed var(--faint); outline-offset: -1px; }
