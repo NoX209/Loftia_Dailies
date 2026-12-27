@@ -51,9 +51,9 @@ function setUpTicks(day) {
   }
 }
 
-// Ticks of a row (items: made, chests: found; then delivered): delivered implies
-// the first tick, taking back the first tick also takes back delivered.
-// Chests also have "checked, not there", which rules out found and delivered.
+// Ticks of a row (items: made, delivered; chests: found, collected): the second
+// implies the first, taking back the first also takes back the second.
+// Chests also have "not found", which rules out the other two.
 function linkTicks() {
   const tick = (box, checked) => {
     if (box.checked === checked) return;
